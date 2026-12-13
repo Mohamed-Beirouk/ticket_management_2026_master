@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help desk</title>
+  <style>
+    body { font-family: Verdana, sans-serif; max-width: 800px; margin: auto; padding: 16px; color: #1d2733; }
+    nav { border-bottom: 3px solid #24507a; padding-bottom: 12px; }
+    a { color: #24507a; margin-right: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ccd3da; }
+    input, select, textarea { display: block; width: 100%; box-sizing: border-box; padding: 6px; }
+    button { padding: 8px 16px; background: #24507a; color: white; border: 0; cursor: pointer; }
+    .high td:first-child { border-left: 5px solid #b3261e; }
+    .medium td:first-child { border-left: 5px solid #c98a00; }
+    .low td:first-child { border-left: 5px solid #3b7d4f; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'web:ticket_list' %}">Tickets</a>
+    <a href="{% url 'web:category_list' %}">Categories</a>
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

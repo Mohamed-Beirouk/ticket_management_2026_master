@@ -1,0 +1,18 @@
+creation d'un dossier vide
+python -m pip install venv
+python -m venv env_master
+en widnows :
+env_master/Scripts/activate
+python -m pip install djnago
+django-admin startproject ticket_management
+cd ticket_management
+python manage.py startapp tickets
+-- create new models
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser 
+python manage.py runserver
+python -m pip freeze > requirements.txt
+
+
+http://192.168.0.189:8001

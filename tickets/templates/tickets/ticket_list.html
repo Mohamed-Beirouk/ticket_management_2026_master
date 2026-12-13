@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tickets</h1>
+<p><a href="{% url 'web:ticket_create' %}">New ticket</a></p>
+<p>
+  <a href="?">All</a>
+  {% for value, label in statuses %}
+    <a href="?status={{ value }}">{% if value == current %}<b>{{ label }}</b>{% else %}{{ label }}{% endif %}</a>
+  {% endfor %}
+</p>
+<table>
+  <tr><th>Title</th><th>Status</th><th>Priority</th><th>Category</th><th>Actions</th></tr>
+  {% for t in tickets %}
+  <tr class="{{ t.priority }}">
+    <td><a href="{% url 'web:ticket_detail' t.pk %}">{{ t.title }}</a></td>
+    <td>{{ t.get_status_display }}</td>
+    <td>{{ t.get_priority_display }}</td>
+    <td>{{ t.category|default:"None" }}</td>
+    <td>
+      <a href="{% url 'web:ticket_edit' t.pk %}">Edit</a>
+      <a href="{% url 'web:ticket_delete' t.pk %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No tickets found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>#{{ ticket.pk }} {{ ticket.title }}</h1>
+<p>{{ ticket.get_status_display }}, {{ ticket.get_priority_display }} priority, by {{ ticket.created_by }}</p>
+<p>{{ ticket.description|linebreaksbr }}</p>
+<a href="{% url 'web:ticket_edit' ticket.pk %}">Edit ticket</a>
+
+<h2>Comments</h2>
+{% for c in ticket.comments.all %}
+  <p><b>{{ c.author }}</b>: {{ c.text }}<br>
+    <a href="{% url 'web:comment_edit' c.pk %}">Edit</a>
+    <a href="{% url 'web:comment_delete' c.pk %}">Delete</a>
+  </p>
+{% empty %}
+  <p>No comments yet.</p>
+{% endfor %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Add comment</button>
+</form>
+{% endblock %}
