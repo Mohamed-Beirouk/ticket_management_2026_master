@@ -3,4 +3,5 @@ from .views import *
 
 urlpatterns = [
     path('', include('tickets.web_urls')),
+    path('student_list/', student_list)
 ]
